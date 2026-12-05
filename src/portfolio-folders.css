@@ -1,0 +1,158 @@
+.pf-section {
+  min-height: 700px;
+}
+
+.pf-contours {
+  opacity: 0.55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600' fill='none'%3E%3Cpath d='M-80 95c86-68 150 56 239-7s134-86 223-19 126 80 216 12 133-58 219 9 118 36 183-12M-95 137c99-61 151 52 246-3s145-71 223-9 135 71 221 10 126-50 214 11 124 29 185-13M-107 181c95-57 157 47 251-1s149-59 225 0 139 62 220 9 127-42 213 12 131 26 184-9M-115 227c91-52 161 40 256-1s151-48 225 6 140 51 217 8 130-37 214 13 130 23 180-5M-120 276c95-45 164 30 261-2s151-38 222 10 143 43 219 9 130-29 212 17 130 19 178-1M-122 329c100-40 167 20 265-4s151-26 220 14 146 35 222 10 130-20 211 20 132 17 176 3M-120 384c100-32 171 8 269-5s151-15 219 18 148 27 224 11 130-10 210 23 131 14 171 8M-115 440c103-24 174-3 272-6s152-4 218 22 151 20 226 13 130 1 207 25 131 13 166 14M-105 497c105-17 177-12 275-7s153 7 217 27 152 14 227 15 130 11 203 27 130 16 160 21' stroke='%23313b48' stroke-width='1'/%3E%3C/svg%3E");
+  background-position: center;
+  background-size: cover;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.pf-folder-card {
+  perspective: 900px;
+}
+
+.pf-folder-back {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+.pf-folder-back::before {
+  position: absolute;
+  top: -15px;
+  left: 0;
+  width: 39%;
+  height: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: #161b22;
+  content: "";
+}
+
+.pf-preview-stack {
+  perspective: 800px;
+  pointer-events: none;
+}
+
+.pf-preview-card {
+  position: absolute;
+  bottom: 140px;
+  left: 50%;
+  z-index: 10;
+  width: 44%;
+  height: 118px;
+  margin-left: -22%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 10px;
+  appearance: none;
+  background: #202833;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.pf-preview-card:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 3px;
+}
+
+.pf-preview-card:hover,
+.pf-preview-card:focus-visible {
+  z-index: 40 !important;
+}
+
+.pf-folder-cover {
+  backface-visibility: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 36px rgba(0, 0, 0, 0.2);
+}
+
+.pf-folder-more {
+  line-height: 1.5;
+}
+
+.pf-thumbnail {
+  position: relative;
+  overflow: hidden;
+  background: #18202a;
+}
+
+.pf-thumbnail-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px;
+  background:
+    radial-gradient(ellipse at 75% 15%, rgba(116, 144, 169, 0.35), transparent 50%),
+    linear-gradient(140deg, #25313d, #10151c 70%);
+  color: rgba(255, 255, 255, 0.82);
+  font: 9px var(--mono);
+  letter-spacing: 0.14em;
+}
+
+.pf-thumbnail-placeholder[data-category="certificates"] {
+  background:
+    radial-gradient(ellipse at 78% 16%, rgba(180, 161, 119, 0.36), transparent 50%),
+    linear-gradient(140deg, #342f25, #151511 70%);
+}
+
+.pf-thumbnail-placeholder[data-category="awards"] {
+  background:
+    radial-gradient(ellipse at 78% 16%, rgba(166, 128, 99, 0.36), transparent 50%),
+    linear-gradient(140deg, #352a25, #151311 70%);
+}
+
+.pf-thumbnail-placeholder strong {
+  font: 600 38px/1 Manrope, sans-serif;
+  letter-spacing: -0.08em;
+}
+
+.pf-thumbnail-placeholder small {
+  overflow: hidden;
+  font: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-gallery-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 8px 11px;
+  color: rgba(255, 255, 255, 0.88);
+  font: 9px var(--mono);
+  letter-spacing: 0.05em;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+a.pf-gallery-action:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.pf-gallery-action-muted {
+  border-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.35);
+}
+
+@media (max-width: 767px) {
+  .pf-section {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-folder-card,
+  .pf-preview-card,
+  .pf-folder-cover {
+    transition-duration: 0.01ms !important;
+  }
+}
